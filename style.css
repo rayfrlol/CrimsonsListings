@@ -1,0 +1,208 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+/* Body & Background */
+body {
+  background: linear-gradient(180deg, #000010, #0b0c2b 70%);
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Stars */
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  animation: starTwinkle 12s linear infinite;
+  z-index: 0;
+}
+
+/* Header */
+header {
+  position: fixed;
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.9rem;
+  font-weight: bold;
+  color: #4b00ff;
+  text-shadow: 0 0 10px #4b00ff, 0 0 20px #00d4ff;
+}
+.logo span { color: #00d4ff; }
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -5px;
+  background: #4b00ff;
+  transition: 0.3s;
+}
+nav a:hover::after { width: 100%; }
+
+/* Hero Section */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100vh;
+  z-index: 1;
+  position: relative;
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  color: #4b00ff;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px #4b00ff, 0 0 40px #00d4ff, 0 0 60px #4b00ff;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  color: #aaa;
+  margin-bottom: 40px;
+  text-shadow: 0 0 5px #4b00ff;
+}
+
+.btn {
+  padding: 16px 50px;
+  font-size: 1.3rem;
+  color: #fff;
+  background: linear-gradient(45deg, #4b00ff, #00d4ff);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 0 25px #4b00ff, 0 0 50px #00d4ff, 0 0 80px #4b00ff;
+}
+
+.btn:hover {
+  transform: scale(1.2) rotate(-2deg);
+  box-shadow: 0 0 50px #4b00ff, 0 0 100px #00d4ff, 0 0 120px #4b00ff;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #555;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  position: relative;
+  z-index: 1;
+}
+
+/* Alien spaceship */
+.spaceship {
+  position: fixed;
+  top: 30%;
+  left: -100px;
+  width: 80px;
+  height: 40px;
+  z-index: 10;
+  animation: fly 12s linear infinite;
+}
+
+.spaceship .body {
+  width: 80px;
+  height: 20px;
+  background: linear-gradient(90deg, #4b00ff, #00d4ff);
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  box-shadow: 0 0 20px #4b00ff, 0 0 40px #00d4ff;
+  position: relative;
+}
+
+/* Alien inside spaceship */
+.spaceship .alien {
+  position: absolute;
+  top: 25%;
+  left: 35%;
+  width: 12px;
+  height: 12px;
+  background: #00ff9f;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00ff9f, 0 0 15px #00ff9f;
+}
+
+/* Antennae */
+.spaceship .alien::before,
+.spaceship .alien::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 5px;
+  background: #00ff9f;
+  border-radius: 1px;
+}
+.spaceship .alien::before { left: 0; transform: rotate(-20deg); }
+.spaceship .alien::after { right: 0; transform: rotate(20deg); }
+
+/* Spaceship lights */
+.spaceship .lights {
+  position: absolute;
+  bottom: -5px;
+  left: 20px;
+  width: 40px;
+  height: 10px;
+  background: radial-gradient(circle, #00ffff, transparent);
+  filter: blur(6px);
+  animation: lightPulse 0.5s infinite alternate;
+}
+
+/* Animations */
+@keyframes glow {
+  0% { text-shadow: 0 0 20px #4b00ff, 0 0 40px #00d4ff, 0 0 60px #4b00ff; }
+  50% { text-shadow: 0 0 40px #4b00ff, 0 0 80px #00d4ff, 0 0 100px #4b00ff; }
+  100% { text-shadow: 0 0 20px #4b00ff, 0 0 40px #00d4ff, 0 0 60px #4b00ff; }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { transform: translateY(0); opacity: 0.8; }
+  50% { transform: translateY(10px); opacity: 1; }
+}
+
+@keyframes fly {
+  0% { transform: translateX(0) translateY(0) rotate(0deg); }
+  25% { transform: translateX(25vw) translateY(-10px) rotate(-5deg); }
+  50% { transform: translateX(50vw) translateY(15px) rotate(5deg); }
+  75% { transform: translateX(75vw) translateY(-5px) rotate(-3deg); }
+  100% { transform: translateX(110vw) translateY(0) rotate(0deg); }
+}
+
+@keyframes lightPulse {
+  0% { opacity: 0.5; width: 30px; }
+  100% { opacity: 1; width: 50px; }
+}

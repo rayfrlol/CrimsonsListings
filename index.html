@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crimson Shop</title>
+<style>
+:root{--crimson:#DC143C;--bg:#05040a;--muted:#c2c9ce;}
+body{margin:0;font-family:Segoe UI,Roboto,sans-serif;background:var(--bg);color:#fff;-webkit-font-smoothing:antialiased;}
+header{display:flex;justify-content:space-between;padding:18px 36px;}
+.logo{color:var(--crimson);font-weight:800;}
+nav ul{display:flex;list-style:none;gap:14px;}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:700;transition:.2s;}
+nav a:hover, nav a.active{background:rgba(220,20,60,0.12);color:var(--crimson);}
+main{padding:40px 20px;max-width:1000px;margin:0 auto;}
+.hero{text-align:center;margin-bottom:60px;}
+.hero h1{color:var(--crimson);}
+.hero p{color:var(--muted);}
+.listings h2{text-align:center;color:var(--crimson);}
+.products{display:grid;gap:28px;}
+.product{background:rgba(255,255,255,0.03);border-radius:12px;padding:20px;text-align:center;}
+.product img{width:100%;border-radius:10px;margin-bottom:14px;}
+.price{color:var(--crimson);font-weight:700;margin-bottom:16px;}
+.product button{background:var(--crimson);border:none;padding:10px 16px;border-radius:8px;font-weight:700;color:#fff;cursor:pointer;}
+.product button:hover{background:darkred;}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:999;}
+.modal-content{background:#111827;padding:24px;border-radius:12px;max-width:400px;width:90%;text-align:center;position:relative;}
+.close-btn{position:absolute;top:10px;right:10px;background:none;border:none;font-size:20px;color:#fff;cursor:pointer;}
+.username-input, #quantity{width:100%;padding:10px;border-radius:8px;border:none;background:rgba(255,255,255,.05);color:#fff;margin:10px 0;}
+.complete-btn{background:var(--crimson);border:none;padding:10px 16px;border-radius:8px;font-weight:700;color:#fff;cursor:pointer;}
+.complete-btn.disabled{background:gray;cursor:not-allowed;}
+.spinner{border:4px solid rgba(255,255,255,0.1);border-top:4px solid var(--crimson);border-radius:50%;width:40px;height:40px;animation:spin 1s linear infinite;margin:0 auto;}
+@keyframes spin{100%{transform:rotate(360deg);}}
+.result{margin-top:12px;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">CRIMSON</div>
+<nav>
+<ul>
+<li><a href="#" class="active">Home</a></li>
+<li><a href="#">Shop</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<h1>What is Crimson Shop?</h1>
+<p>We are the best rep selling shop / useful things you might want in your day 2 day life</p>
+<p><strong>We take LTC, Card, Paypal (Soon!)</strong></p>
+</section>
+
+<section class="listings">
+<h2>Listings</h2>
+<div class="products">
+
+<!-- X81 Account -->
+<div class="product">
+<img src="image.png" alt="Stacked Account">
+<h3>Stacked account - 3 digit username "X81"</h3>
+<p>100k+ Robux spent! 🔥</p>
+<div class="price">$320 (Stock: 1x)</div>
+<button onclick="openModal('Stacked account - X81',320,1)">Buy Now</button>
+</div>
+
+<!-- 2010 Stock -->
+<div class="product">
+<img src="image2.png" alt="2010 Stock">
+<h3>2010 Stock</h3>
+<p>100x Stock Available!</p>
+<div class="price" id="2010-price">$1 each (Stock: 100x)</div>
+<button onclick="openModal('2010 Stock',1,100)">Buy Now</button>
+</div>
+
+</div>
+</section>
+</main>
+
+<footer><p>© 2025 Crimson. All rights reserved.</p></footer>
+
+<!-- Modal -->
+<div id="purchaseModal" class="modal">
+<div class="modal-content">
+<button class="close-btn" onclick="closeModal()">✖</button>
+<h3>Purchase</h3>
+<p>Send <strong>LTC</strong> to:</p>
+<p style="word-break:break-all;color:var(--crimson);">LcUzubLnajpwjwi5htL5WQbh8NbCcDWsKB</p>
+<input type="text" id="username" class="username-input" placeholder="Enter your Discord username">
+<div id="quantity-container" style="display:none;">
+<label for="quantity">Select quantity:</label>
+<input type="number" id="quantity" min="1" max="100" value="1">
+<p id="total-price" style="color:var(--crimson);"></p>
+</div>
+<button id="completeBtn" class="complete-btn" onclick="verifyPurchase()">Complete</button>
+<div id="loading" style="display:none;">
+<div class="spinner"></div>
+<p>Verifying purchase...</p>
+</div>
+<div id="result" class="result"></div>
+</div>
+</div>
+
+<script>
+let productName='', productPrice=0, productStock=1;
+
+function openModal(name, price, stock){
+  productName = name; 
+  productPrice = price;
+  productStock = stock;
+  document.getElementById('purchaseModal').style.display='flex';
+  const btn = document.getElementById('completeBtn');
+  btn.disabled = false; 
+  btn.classList.remove('disabled');
+
+  // Show quantity input only for 2010 Stock
+  const qtyContainer = document.getElementById('quantity-container');
+  if(name === '2010 Stock'){
+    qtyContainer.style.display = 'block';
+    const qtyInput = document.getElementById('quantity');
+    qtyInput.max = stock;
+    qtyInput.value = 1;
+    document.getElementById('total-price').innerText = `$${price} total`;
+    qtyInput.oninput = () => {
+      const total = qtyInput.value * price;
+      document.getElementById('total-price').innerText = `$${total} total`;
+    };
+  } else {
+    qtyContainer.style.display = 'none';
+  }
+}
+
+function closeModal(){
+  document.getElementById('purchaseModal').style.display='none';
+  document.getElementById('loading').style.display='none';
+  document.getElementById('result').innerHTML='';
+  document.getElementById('username').value = '';
+}
+
+async function verifyPurchase(){
+  const username = document.getElementById('username').value.trim();
+  if(!username) return alert("Enter your Discord username!");
+  const btn = document.getElementById('completeBtn');
+  btn.disabled = true; 
+  btn.classList.add('disabled');
+
+  document.getElementById('loading').style.display='block';
+  document.getElementById('result').innerHTML='';
+
+  let totalPrice = productPrice;
+  if(productName === '2010 Stock'){
+    totalPrice *= document.getElementById('quantity').value;
+  }
+
+  try {
+    const res = await fetch('/verify',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        product: productName,
+        priceUSD: totalPrice,
+        username,
+        quantity: productName === '2010 Stock' ? document.getElementById('quantity').value : 1
+      })
+    });
+
+    const data = await res.json();
+    document.getElementById('loading').style.display='none';
+
+    if(data.success){
+      document.getElementById('result').innerHTML='<p style="color:lime;">✅ Dm Lucid, he got informed you purchased!</p>';
+    } else {
+      document.getElementById('result').innerHTML=`<p style="color:red;">❌ ${data.message}</p>`;
+      btn.disabled = false; 
+      btn.classList.remove('disabled');
+    }
+  } catch(err){
+    console.error(err);
+    document.getElementById('loading').style.display='none';
+    document.getElementById('result').innerHTML='<p style="color:red;">❌ Error verifying purchase</p>';
+    btn.disabled = false; 
+    btn.classList.remove('disabled');
+  }
+}
+</script>
+
+</body>
+</html>
